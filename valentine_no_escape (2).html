@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff5f9e, #ff85b3);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #b30059;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 120px;
+    }
+
+    .yes {
+      font-size: 28px;
+      padding: 30px 80px;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .no {
+      position: absolute;
+      font-size: 12px;
+      padding: 6px 10px;
+      background: #ccc;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .result {
+      font-size: 32px;
+      color: #ff2f7d;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div class="buttons">
+      <button class="yes" onclick="yes()">YES 💖</button>
+      <button class="no" id="noBtn">no</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 80 - 40;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function yes() {
+      document.getElementById("card").innerHTML =
+        '<div class="result">YAAAY 💕<br>I love you 😍</div>';
+    }
+  </script>
+</body>
+</html>
